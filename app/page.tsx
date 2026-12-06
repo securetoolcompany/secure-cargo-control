@@ -5,6 +5,14 @@ import { GALLERY } from "@/lib/gallery";
 
 type Cart = Record<string, number>;
 
+const PROBLEMS = [
+  "D-rings in the wrong place for this load?",
+  "Need a heavier-duty ratchet to really cinch it down?",
+  "More than one trailer that needs anchor points?",
+];
+
+const USE_CASES = ["Utility trailers", "Gooseneck trailers", "Work truck flatbeds", "Pickup truck racks", "Scaffolding", "And more"];
+
 const FEATURES = [
   "360-degree swivel head: point the strap any direction",
   "Anti-vibration cap with cross hair turn handle",
@@ -15,13 +23,13 @@ const FEATURES = [
 ];
 
 const SPECS: [string, string][] = [
+  ["WLL", "5,000 lbs"],
   ["WINCH_RATING", "22,000 lbs"],
   ["STRAP_WLL", "Most 2\" straps limited to 3,333 lbs"],
   ["STRAP_WIDTH", "2 inches"],
   ["SWIVEL", "360 degrees"],
   ["FINISH", "Black powder coat"],
   ["VIBRATION_TEST", "6 hrs (2x DOT requirement)"],
-  ["MOUNT_OPTIONS", "Tube Top, Stake Pocket"],
 ];
 
 export default function Home() {
@@ -60,9 +68,9 @@ export default function Home() {
       <div className="topbar">
         <strong>SECURE_CARGO_CONTROL</strong>
         <nav>
+          <a href="#why">Why AnyMount</a>
           <a href="#products">Products</a>
           <a href="#in-use">In Use</a>
-          <a href="#features">Features</a>
           <a href="#specs">Specs</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -71,9 +79,22 @@ export default function Home() {
 
       <section id="hero">
         <div className="tag">SECURE_CARGO // <span className="ok">SYS.ONLINE</span></div>
-        <h1>Cargo securement,<br />right where you need it.</h1>
-        <p style={{ maxWidth: 640 }}>AnyMount is a clamp-on swivel strap winch for trailers, pickups, and any surface without a permanent tie-down point. Hand tighten. No tools. No welding.</p>
+        <h1>Your anchor point,<br />wherever the load needs it.</h1>
+        <p style={{ maxWidth: 640 }}>SECURE AnyMount creates a new anchor point every time you tie down. Clamp it on, tighten by hand, and run your strap exactly where it works best. No welding, no tools, no commitment.</p>
         <a href="#products"><button>Shop AnyMount</button></a>
+      </section>
+
+      <section id="why">
+        <div className="tag">THE_PROBLEM</div>
+        <h2>Welded anchors are permanent. Your loads aren&apos;t.</h2>
+        <div className="grid">
+          {PROBLEMS.map((p) => (<div className="card" key={p}><p style={{ color: "var(--text)" }}>{p}</p></div>))}
+        </div>
+        <p>Once a D-ring or winch is welded on, it stays put and you can&apos;t optimize for the next load. AnyMount lets you reposition your anchor point for every haul.</p>
+        <div className="tag" style={{ marginTop: 24 }}>WORKS_ON</div>
+        <div className="grid" style={{ marginTop: 12 }}>
+          {USE_CASES.map((u) => (<div className="card" key={u}><strong>{u}</strong></div>))}
+        </div>
       </section>
 
       <section id="products">
@@ -88,9 +109,12 @@ export default function Home() {
               ) : (
                 <div className="photo">PRODUCT_PHOTO // PENDING</div>
               )}
-              <div className="tag" style={{ marginTop: 14 }}>MOUNT // {p.mount}</div>
+              <div className="tag" style={{ marginTop: 14 }}>MOUNT // {p.mount} // {p.sku}</div>
               <h3>{p.name}</h3>
               <p>{p.description}</p>
+              <div className="row"><span className="tag">WLL</span><span>{p.wll}</span></div>
+              <div className="row"><span className="tag">WEIGHT</span><span>{p.weight}</span></div>
+              <div className="row"><span className="tag">SIZE</span><span>{p.dimensions}</span></div>
               <p><strong style={{ color: "var(--text)", fontSize: "1.3rem" }}>{money(p.priceCents)}</strong></p>
               <button onClick={() => add(p.id)}>Add to cart</button>
             </div>
@@ -132,6 +156,9 @@ export default function Home() {
         <div className="card">
           {SPECS.map(([k, v]) => (
             <div className="row" key={k}><span className="tag">{k}</span><span>{v}</span></div>
+          ))}
+          {PRODUCTS.map((p) => (
+            <div className="row" key={p.sku}><span className="tag">{p.sku}</span><span>UPC {p.upc}</span></div>
           ))}
         </div>
         <p>Mounts onto suitable structure, including truck fender wells and trailer wheel wells.</p>
