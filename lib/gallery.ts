@@ -1,12 +1,11 @@
+import { IMG_TUBE_TOP_2, IMG_STAKE_POCKET_2 } from "./products";
+
 export type GalleryPhoto = { src: string; alt: string; caption: string };
 
-// TODO: paste photo URLs (hotlinked from zips.com or hosted in /public/photos).
-// Empty src renders a placeholder tile.
+// Empty src renders a placeholder tile. Add more in-use photos here.
 export const GALLERY: GalleryPhoto[] = [
-  { src: "", alt: "AnyMount tube top winch on a trailer rail", caption: "Tube top on trailer rail" },
-  { src: "", alt: "AnyMount stake pocket winch on a flatbed", caption: "Stake pocket on flatbed" },
+  { src: IMG_TUBE_TOP_2, alt: "AnyMount tube top winch installed", caption: "Tube top installed" },
+  { src: IMG_STAKE_POCKET_2, alt: "AnyMount stake pocket winch installed", caption: "Stake pocket installed" },
   { src: "", alt: "AnyMount winch securing equipment", caption: "Securing equipment" },
   { src: "", alt: "AnyMount winch on a pickup", caption: "Pickup bed" },
-  { src: "", alt: "AnyMount winch with 2 inch strap", caption: "2-inch strap" },
-  { src: "", alt: "AnyMount winch on a utility trailer", caption: "Utility trailer" },
 ];

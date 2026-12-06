@@ -4,12 +4,14 @@ export type Product = {
   mount: string;
   description: string;
   priceCents: number;
-  image: string; // hotlinked from zips.com - paste the image URL here
+  image: string; // hotlinked from img.zips.com
 };
 
-// TODO: paste the zips.com image URLs (right-click image > Copy image address)
-const IMG_TUBE_TOP = "";
-const IMG_STAKE_POCKET = "";
+const ZIPS = "https://img.zips.com/i/public/";
+export const IMG_STAKE_POCKET = `${ZIPS}1568773_anymount-swivel-winch_900.jpeg`;
+export const IMG_STAKE_POCKET_2 = `${ZIPS}1568774_anymount-swivel-winch_900.jpeg`;
+export const IMG_TUBE_TOP = `${ZIPS}1568775_anymount-swivel-winch_900.jpeg`;
+export const IMG_TUBE_TOP_2 = `${ZIPS}1568777_anymount-swivel-winch_900.jpeg`;
 
 export const PRODUCTS: Product[] = [
   {
