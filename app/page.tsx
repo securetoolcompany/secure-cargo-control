@@ -4,6 +4,25 @@ import { PRODUCTS, money } from "@/lib/products";
 
 type Cart = Record<string, number>;
 
+const FEATURES = [
+  "360-degree swivel head: point the strap any direction",
+  "Anti-vibration cap with cross hair turn handle",
+  "Hand tighten: no tools, no welding",
+  "Large clamping surface",
+  "Grade 8 cap bolt, black powder-coated steel",
+  "Designed for 2\" wide straps",
+];
+
+const SPECS: [string, string][] = [
+  ["Winch rating", "22,000 lbs"],
+  ["Strap WLL", "Most 2\" straps are limited to 3,333 lbs"],
+  ["Strap width", "2 inches"],
+  ["Swivel", "360 degrees"],
+  ["Finish", "Black powder coat"],
+  ["Vibration test", "6 hours (double the DOT requirement)"],
+  ["Mount options", "Tube Top, Stake Pocket"],
+];
+
 export default function Home() {
   const [cart, setCart] = useState<Cart>({});
   const [open, setOpen] = useState(false);
@@ -17,7 +36,7 @@ export default function Home() {
   const count = lines.reduce((n, l) => n + l.qty, 0);
   const total = lines.reduce((n, l) => n + l.qty * l.priceCents, 0);
 
-  const add = (id: string) => { setCart((c) => ({ ...c, [id]: (c[id] || 0) + 1 })); setOpen(true); };
+  const add = (id: string) => { setCart((c) => ({ ...c, [id]: (c[id] || 0) + 1 })); setOpen(true); setStep("cart"); };
   const setQty = (id: string, q: number) =>
     setCart((c) => { const n = { ...c }; if (q <= 0) delete n[id]; else n[id] = q; return n; });
 
@@ -38,30 +57,27 @@ export default function Home() {
   return (
     <main>
       <div className="topbar">
-        <strong>Secure Cargo Control</strong>
+        <strong>SECURE Cargo Control</strong>
         <button className="ghost" onClick={() => { setOpen(true); setStep("cart"); }}>Cart ({count})</button>
       </div>
 
       <section id="hero">
-        <h1>Secure Cargo Control</h1>
-        <p>Placeholder tagline: protect, track, and verify every load.</p>
-        <a href="#products"><button>Shop now</button></a>
-      </section>
-
-      <section id="features">
-        <h2>Features</h2>
-        <div className="grid">
-          {["Feature one", "Feature two", "Feature three"].map((f) => (
-            <div className="card" key={f}><h3>{f}</h3><p>Placeholder copy.</p></div>
-          ))}
-        </div>
+        <h1>AnyMount Swivel Winch</h1>
+        <p>Put a tie-down exactly where your load needs it. A clamp-on strap winch for trailers, pickups, and any surface without a permanent anchor point.</p>
+        <a href="#products"><button>Shop AnyMount</button></a>
       </section>
 
       <section id="products">
-        <h2>Products</h2>
+        <h2>Choose your mount</h2>
         <div className="grid">
           {PRODUCTS.map((p) => (
             <div className="card" key={p.id}>
+              {p.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={p.image} alt={p.name} referrerPolicy="no-referrer" style={{ width: "100%", borderRadius: 8, background: "#fff", objectFit: "contain", aspectRatio: "1/1" }} />
+              ) : (
+                <div style={{ width: "100%", aspectRatio: "1/1", borderRadius: 8, background: "#1b2742", display: "grid", placeItems: "center" }}>Photo coming soon</div>
+              )}
               <h3>{p.name}</h3>
               <p>{p.description}</p>
               <p><strong>{money(p.priceCents)}</strong></p>
@@ -71,9 +87,28 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="features">
+        <h2>Features</h2>
+        <div className="grid">
+          {FEATURES.map((f) => (
+            <div className="card" key={f}><p>{f}</p></div>
+          ))}
+        </div>
+      </section>
+
+      <section id="specs">
+        <h2>Specifications</h2>
+        <div className="card">
+          {SPECS.map(([k, v]) => (
+            <div className="row" key={k}><strong>{k}</strong><span>{v}</span></div>
+          ))}
+        </div>
+        <p>Mounts onto suitable structure, including truck fender wells and trailer wheel wells.</p>
+      </section>
+
       <section id="contact">
         <h2>Contact</h2>
-        <p>Placeholder contact info.</p>
+        <p>SECURE Cargo Control, a Secure Tool company. Contact details coming soon.</p>
       </section>
 
       {open && (
