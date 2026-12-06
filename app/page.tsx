@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { PRODUCTS, money } from "@/lib/products";
+import { GALLERY } from "@/lib/gallery";
 
 type Cart = Record<string, number>;
 
@@ -14,13 +15,13 @@ const FEATURES = [
 ];
 
 const SPECS: [string, string][] = [
-  ["Winch rating", "22,000 lbs"],
-  ["Strap WLL", "Most 2\" straps are limited to 3,333 lbs"],
-  ["Strap width", "2 inches"],
-  ["Swivel", "360 degrees"],
-  ["Finish", "Black powder coat"],
-  ["Vibration test", "6 hours (double the DOT requirement)"],
-  ["Mount options", "Tube Top, Stake Pocket"],
+  ["WINCH_RATING", "22,000 lbs"],
+  ["STRAP_WLL", "Most 2\" straps limited to 3,333 lbs"],
+  ["STRAP_WIDTH", "2 inches"],
+  ["SWIVEL", "360 degrees"],
+  ["FINISH", "Black powder coat"],
+  ["VIBRATION_TEST", "6 hrs (2x DOT requirement)"],
+  ["MOUNT_OPTIONS", "Tube Top, Stake Pocket"],
 ];
 
 export default function Home() {
@@ -57,59 +58,92 @@ export default function Home() {
   return (
     <main>
       <div className="topbar">
-        <strong>SECURE Cargo Control</strong>
-        <button className="ghost" onClick={() => { setOpen(true); setStep("cart"); }}>Cart ({count})</button>
+        <strong>SECURE_CARGO_CONTROL</strong>
+        <nav>
+          <a href="#products">Products</a>
+          <a href="#in-use">In Use</a>
+          <a href="#features">Features</a>
+          <a href="#specs">Specs</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button className="ghost" onClick={() => { setOpen(true); setStep("cart"); }}>Cart [{count}]</button>
       </div>
 
       <section id="hero">
-        <h1>AnyMount Swivel Winch</h1>
-        <p>Put a tie-down exactly where your load needs it. A clamp-on strap winch for trailers, pickups, and any surface without a permanent anchor point.</p>
+        <div className="tag">SECURE_CARGO // <span className="ok">SYS.ONLINE</span></div>
+        <h1>Cargo securement,<br />right where you need it.</h1>
+        <p style={{ maxWidth: 640 }}>AnyMount is a clamp-on swivel strap winch for trailers, pickups, and any surface without a permanent tie-down point. Hand tighten. No tools. No welding.</p>
         <a href="#products"><button>Shop AnyMount</button></a>
       </section>
 
       <section id="products">
+        <div className="tag">NODE_01 // IN STOCK</div>
         <h2>Choose your mount</h2>
         <div className="grid">
           {PRODUCTS.map((p) => (
             <div className="card" key={p.id}>
               {p.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={p.image} alt={p.name} referrerPolicy="no-referrer" style={{ width: "100%", borderRadius: 8, background: "#fff", objectFit: "contain", aspectRatio: "1/1" }} />
+                <img className="photo" src={p.image} alt={p.name} referrerPolicy="no-referrer" style={{ background: "#fff", objectFit: "contain" }} />
               ) : (
-                <div style={{ width: "100%", aspectRatio: "1/1", borderRadius: 8, background: "#1b2742", display: "grid", placeItems: "center" }}>Photo coming soon</div>
+                <div className="photo">PRODUCT_PHOTO // PENDING</div>
               )}
+              <div className="tag" style={{ marginTop: 14 }}>MOUNT // {p.mount}</div>
               <h3>{p.name}</h3>
               <p>{p.description}</p>
-              <p><strong>{money(p.priceCents)}</strong></p>
+              <p><strong style={{ color: "var(--text)", fontSize: "1.3rem" }}>{money(p.priceCents)}</strong></p>
               <button onClick={() => add(p.id)}>Add to cart</button>
             </div>
           ))}
         </div>
       </section>
 
+      <section id="in-use">
+        <div className="tag">FIELD_FEED // LIVE DEPLOYMENTS</div>
+        <h2>In use</h2>
+        <div className="grid">
+          {GALLERY.map((g, i) => (
+            <figure key={i} style={{ margin: 0 }}>
+              {g.src ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="photo" src={g.src} alt={g.alt} referrerPolicy="no-referrer" loading="lazy" />
+              ) : (
+                <div className="photo">PHOTO_{String(i + 1).padStart(2, "0")} // PENDING</div>
+              )}
+              <figcaption className="tag" style={{ marginTop: 8 }}>{g.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       <section id="features">
+        <div className="tag">CAPABILITIES</div>
         <h2>Features</h2>
         <div className="grid">
-          {FEATURES.map((f) => (
-            <div className="card" key={f}><p>{f}</p></div>
+          {FEATURES.map((f, i) => (
+            <div className="card" key={f}><div className="tag">0{i + 1}</div><p style={{ color: "var(--text)" }}>{f}</p></div>
           ))}
         </div>
       </section>
 
       <section id="specs">
+        <div className="tag">PRODUCT_INTEL</div>
         <h2>Specifications</h2>
         <div className="card">
           {SPECS.map(([k, v]) => (
-            <div className="row" key={k}><strong>{k}</strong><span>{v}</span></div>
+            <div className="row" key={k}><span className="tag">{k}</span><span>{v}</span></div>
           ))}
         </div>
         <p>Mounts onto suitable structure, including truck fender wells and trailer wheel wells.</p>
       </section>
 
       <section id="contact">
+        <div className="tag">COMMS</div>
         <h2>Contact</h2>
-        <p>SECURE Cargo Control, a Secure Tool company. Contact details coming soon.</p>
+        <p>SECURE Cargo Control, a SECURE Tool Company business. Contact details coming soon.</p>
       </section>
+
+      <footer>SECURE TOOL COMPANY // TUCSON, AZ</footer>
 
       {open && (
         <aside className="cart">
@@ -136,7 +170,7 @@ export default function Home() {
             <p>Card details: Stripe Elements goes here (TODO).</p>
             <div className="row"><strong>Total</strong><strong>{money(total)}</strong></div>
             {msg && <p>{msg}</p>}
-            <button disabled={busy || !name || !email} onClick={pay}>{busy ? "Processing..." : `Pay ${money(total)}`}</button>
+            <button disabled={busy || !name || !email} onClick={pay}>{busy ? "Processing..." : `Pay ${money(total)}`}</button>{" "}
             <button className="ghost" onClick={() => setStep("cart")}>Back</button>
           </>)}
 
