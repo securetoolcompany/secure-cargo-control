@@ -5,6 +5,8 @@ import { WORKS_ON } from "@/lib/gallery";
 
 type Cart = Record<string, number>;
 
+const CONTACT_EMAIL = "sholbrook@securetool.company";
+
 const PROBLEMS = [
   { text: "Anchor point in the wrong spot for this load?", img: "/anymount-vs-weld-on.jpg", alt: "AnyMount winches clamped on a truck rack" },
   { text: "More than one trailer or truck that needs tie-downs?", img: "/winch-on-car-hauler-use.jpg", alt: "AnyMount winch clamped on a car hauler" },
@@ -38,6 +40,11 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
 
+  const [cName, setCName] = useState("");
+  const [cCompany, setCCompany] = useState("");
+  const [cEmail, setCEmail] = useState("");
+  const [cPhone, setCPhone] = useState("");
+
   const lines = PRODUCTS.filter((p) => cart[p.id]).map((p) => ({ ...p, qty: cart[p.id] }));
   const count = lines.reduce((n, l) => n + l.qty, 0);
   const total = lines.reduce((n, l) => n + l.qty * l.priceCents, 0);
@@ -58,6 +65,21 @@ export default function Home() {
     if (!res.ok) { setMsg(data.error || "Checkout failed"); return; }
     // TODO: confirm payment with Stripe using data.clientSecret (custom card form)
     setCart({}); setStep("done");
+  }
+
+  function sendContact(e: React.FormEvent) {
+    e.preventDefault();
+    const subject = `SECURE Cargo Control inquiry from ${cName}${cCompany ? ` (${cCompany})` : ""}`;
+    const body = [
+      `Name: ${cName}`,
+      `Company: ${cCompany}`,
+      `Email: ${cEmail}`,
+      `Phone: ${cPhone}`,
+      "",
+      "Message:",
+      "",
+    ].join("\n");
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   return (
@@ -157,9 +179,16 @@ export default function Home() {
       </section>
 
       <section id="contact">
-        <div className="tag">COMMS</div>
-        <h2>Contact</h2>
-        <p>SECURE Cargo Control, a SECURE Tool Company business. Contact details coming soon.</p>
+        <div className="tag">COMMS // OPEN_CHANNEL</div>
+        <h2>Contact us</h2>
+        <p>Questions, bulk orders, or dealer inquiries? Fill this out and your email app will open with the message ready to send.</p>
+        <form className="card" onSubmit={sendContact} style={{ maxWidth: 560 }}>
+          <label>Name<input required value={cName} onChange={(e) => setCName(e.target.value)} autoComplete="name" /></label>
+          <label>Company name<input required value={cCompany} onChange={(e) => setCCompany(e.target.value)} autoComplete="organization" /></label>
+          <label>Contact email<input required type="email" value={cEmail} onChange={(e) => setCEmail(e.target.value)} autoComplete="email" /></label>
+          <label>Phone<input required type="tel" value={cPhone} onChange={(e) => setCPhone(e.target.value)} autoComplete="tel" /></label>
+          <button type="submit">Send email</button>
+        </form>
       </section>
 
       <footer>SECURE TOOL COMPANY // TUCSON, AZ</footer>
