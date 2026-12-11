@@ -1,16 +1,14 @@
 "use client";
 import { useState } from "react";
 import { PRODUCTS, money } from "@/lib/products";
-import { GALLERY } from "@/lib/gallery";
+import { WORKS_ON } from "@/lib/gallery";
 
 type Cart = Record<string, number>;
 
 const PROBLEMS = [
-  { text: "D-rings in the wrong place for this load?", img: "/anymount-vs-weld-on.jpg", alt: "AnyMount winch next to a welded-on D-ring" },
-  { text: "More than one trailer that needs anchor points?", img: "/winch-on-car-hauler-use.jpg", alt: "AnyMount winch on a car hauler trailer" },
+  { text: "Anchor point in the wrong spot for this load?", img: "/anymount-vs-weld-on.jpg", alt: "AnyMount winches clamped on a truck rack" },
+  { text: "More than one trailer or truck that needs tie-downs?", img: "/winch-on-car-hauler-use.jpg", alt: "AnyMount winch clamped on a car hauler" },
 ];
-
-const USE_CASES = ["Utility trailers", "Gooseneck trailers", "Work truck flatbeds", "Pickup truck racks", "Scaffolding", "And more"];
 
 const FEATURES = [
   "360-degree swivel head: point the strap any direction",
@@ -69,7 +67,7 @@ export default function Home() {
         <nav>
           <a href="#why">Why AnyMount</a>
           <a href="#products">Products</a>
-          <a href="#in-use">In Use</a>
+          <a href="#works-on">Works On</a>
           <a href="#specs">Specs</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -95,11 +93,7 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <p>Once a D-ring or winch is welded on, it stays put and you can&apos;t optimize for the next load. AnyMount lets you reposition your anchor point for every haul.</p>
-        <div className="tag" style={{ marginTop: 24 }}>WORKS_ON</div>
-        <div className="grid" style={{ marginTop: 12 }}>
-          {USE_CASES.map((u) => (<div className="card" key={u}><strong>{u}</strong></div>))}
-        </div>
+        <p>A welded-on anchor stays exactly where it was put, whatever the next load looks like. An AnyMount winch clamps on wherever you need it and comes off when you don&apos;t.</p>
       </section>
 
       <section id="products">
@@ -127,15 +121,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="in-use">
-        <div className="tag">FIELD_FEED // LIVE DEPLOYMENTS</div>
-        <h2>In use</h2>
+      <section id="works-on">
+        <div className="tag">WORKS_ON // FIELD_PROVEN</div>
+        <h2>Fits the rigs you already run</h2>
         <div className="grid">
-          {GALLERY.map((g, i) => (
-            <figure key={i} style={{ margin: 0 }}>
+          {WORKS_ON.map((w) => (
+            <figure key={w.label} style={{ margin: 0 }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="photo" src={g.src} alt={g.alt} loading="lazy" />
-              <figcaption className="tag" style={{ marginTop: 8 }}>{g.caption}</figcaption>
+              <img className="photo" src={w.src} alt={w.alt} loading="lazy" />
+              <figcaption className="tag" style={{ marginTop: 8 }}>{w.label}</figcaption>
             </figure>
           ))}
         </div>
