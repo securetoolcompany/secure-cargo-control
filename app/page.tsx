@@ -44,6 +44,7 @@ export default function Home() {
   const [cCompany, setCCompany] = useState("");
   const [cEmail, setCEmail] = useState("");
   const [cPhone, setCPhone] = useState("");
+  const [cMessage, setCMessage] = useState("");
 
   const lines = PRODUCTS.filter((p) => cart[p.id]).map((p) => ({ ...p, qty: cart[p.id] }));
   const count = lines.reduce((n, l) => n + l.qty, 0);
@@ -77,7 +78,7 @@ export default function Home() {
       `Phone: ${cPhone}`,
       "",
       "Message:",
-      "",
+      cMessage,
     ].join("\n");
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
@@ -187,6 +188,15 @@ export default function Home() {
           <label>Company name<input required value={cCompany} onChange={(e) => setCCompany(e.target.value)} autoComplete="organization" /></label>
           <label>Contact email<input required type="email" value={cEmail} onChange={(e) => setCEmail(e.target.value)} autoComplete="email" /></label>
           <label>Phone<input required type="tel" value={cPhone} onChange={(e) => setCPhone(e.target.value)} autoComplete="tel" /></label>
+          <label>Message
+            <textarea
+              required
+              rows={5}
+              value={cMessage}
+              onChange={(e) => setCMessage(e.target.value)}
+              style={{ width: "100%", padding: 10, margin: "6px 0 12px", borderRadius: 3, border: "1px solid var(--line)", background: "var(--bg)", color: "var(--text)", fontFamily: "var(--mono)", resize: "vertical" }}
+            />
+          </label>
           <button type="submit">Send email</button>
         </form>
       </section>
