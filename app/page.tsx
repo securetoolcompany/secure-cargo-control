@@ -6,6 +6,7 @@ import { WORKS_ON } from "@/lib/gallery";
 type Cart = Record<string, number>;
 
 const CONTACT_EMAIL = "sholbrook@securetool.company";
+const PARENT_URL = "https://securetool.company";
 
 const PROBLEMS = [
   { text: "Anchor point in the wrong spot for this load?", img: "/anymount-vs-weld-on.jpg", alt: "AnyMount winches clamped on a truck rack" },
@@ -93,6 +94,7 @@ export default function Home() {
           <a href="#details">Features &amp; Specs</a>
           <a href="#works-on">Works On</a>
           <a href="#contact">Contact</a>
+          <a href={PARENT_URL} target="_blank" rel="noopener noreferrer">SECURE Tool Co. &#8599;</a>
         </nav>
         <button className="ghost" onClick={() => { setOpen(true); setStep("cart"); }}>Cart [{count}]</button>
       </div>
@@ -201,7 +203,11 @@ export default function Home() {
         </form>
       </section>
 
-      <footer>SECURE TOOL COMPANY // TUCSON, AZ</footer>
+      <footer>
+        SECURE CARGO CONTROL is a business of{" "}
+        <a href={PARENT_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>SECURE TOOL COMPANY</a>
+        {" "}// TUCSON, AZ
+      </footer>
 
       {open && (
         <aside className="cart">
