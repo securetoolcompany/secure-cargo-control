@@ -67,8 +67,8 @@ export default function Home() {
         <nav>
           <a href="#why">Why AnyMount</a>
           <a href="#products">Products</a>
+          <a href="#details">Features &amp; Specs</a>
           <a href="#works-on">Works On</a>
-          <a href="#specs">Specs</a>
           <a href="#contact">Contact</a>
         </nav>
         <button className="ghost" onClick={() => { setOpen(true); setStep("cart"); }}>Cart [{count}]</button>
@@ -119,6 +119,27 @@ export default function Home() {
             </div>
           ))}
         </div>
+
+        <div id="details" className="grid" style={{ marginTop: 32 }}>
+          <div className="card">
+            <div className="tag">CAPABILITIES</div>
+            <h3>Features</h3>
+            {FEATURES.map((f) => (
+              <div className="row" key={f}><span style={{ color: "var(--text)" }}>{f}</span></div>
+            ))}
+          </div>
+          <div className="card">
+            <div className="tag">PRODUCT_INTEL</div>
+            <h3>Specifications</h3>
+            {SPECS.map(([k, v]) => (
+              <div className="row" key={k}><span className="tag">{k}</span><span>{v}</span></div>
+            ))}
+            {PRODUCTS.map((p) => (
+              <div className="row" key={p.sku}><span className="tag">{p.sku}</span><span>UPC {p.upc}</span></div>
+            ))}
+            <p>Mounts onto suitable structure, including truck fender wells and trailer wheel wells.</p>
+          </div>
+        </div>
       </section>
 
       <section id="works-on">
@@ -133,30 +154,6 @@ export default function Home() {
             </figure>
           ))}
         </div>
-      </section>
-
-      <section id="features">
-        <div className="tag">CAPABILITIES</div>
-        <h2>Features</h2>
-        <div className="grid">
-          {FEATURES.map((f, i) => (
-            <div className="card" key={f}><div className="tag">0{i + 1}</div><p style={{ color: "var(--text)" }}>{f}</p></div>
-          ))}
-        </div>
-      </section>
-
-      <section id="specs">
-        <div className="tag">PRODUCT_INTEL</div>
-        <h2>Specifications</h2>
-        <div className="card">
-          {SPECS.map(([k, v]) => (
-            <div className="row" key={k}><span className="tag">{k}</span><span>{v}</span></div>
-          ))}
-          {PRODUCTS.map((p) => (
-            <div className="row" key={p.sku}><span className="tag">{p.sku}</span><span>UPC {p.upc}</span></div>
-          ))}
-        </div>
-        <p>Mounts onto suitable structure, including truck fender wells and trailer wheel wells.</p>
       </section>
 
       <section id="contact">
