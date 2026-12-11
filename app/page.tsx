@@ -6,9 +6,8 @@ import { GALLERY } from "@/lib/gallery";
 type Cart = Record<string, number>;
 
 const PROBLEMS = [
-  "D-rings in the wrong place for this load?",
-  "Need a heavier-duty ratchet to really cinch it down?",
-  "More than one trailer that needs anchor points?",
+  { text: "D-rings in the wrong place for this load?", img: "/problem-dring.png", alt: "Welded D-ring far from the load" },
+  { text: "More than one trailer that needs anchor points?", img: "/problem-trailers.png", alt: "Multiple trailers needing tie-down points" },
 ];
 
 const USE_CASES = ["Utility trailers", "Gooseneck trailers", "Work truck flatbeds", "Pickup truck racks", "Scaffolding", "And more"];
@@ -88,7 +87,13 @@ export default function Home() {
         <div className="tag">THE_PROBLEM</div>
         <h2>Welded anchors are permanent. Your loads aren&apos;t.</h2>
         <div className="grid">
-          {PROBLEMS.map((p) => (<div className="card" key={p}><p style={{ color: "var(--text)" }}>{p}</p></div>))}
+          {PROBLEMS.map((p) => (
+            <div className="card" key={p.text}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="photo" src={p.img} alt={p.alt} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+              <p style={{ color: "var(--text)", marginBottom: 0 }}>{p.text}</p>
+            </div>
+          ))}
         </div>
         <p>Once a D-ring or winch is welded on, it stays put and you can&apos;t optimize for the next load. AnyMount lets you reposition your anchor point for every haul.</p>
         <div className="tag" style={{ marginTop: 24 }}>WORKS_ON</div>
