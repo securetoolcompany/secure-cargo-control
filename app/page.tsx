@@ -35,6 +35,7 @@ const SPECS: [string, string][] = [
 export default function Home() {
   const [cart, setCart] = useState<Cart>({});
   const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [step, setStep] = useState<"cart" | "checkout" | "done">("cart");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -88,7 +89,13 @@ export default function Home() {
     <main>
       <div className="topbar">
         <strong>SECURE_CARGO_CONTROL</strong>
-        <nav>
+        <div className="topbar-actions">
+          <button className="ghost menu-btn" aria-expanded={menuOpen} aria-label="Toggle menu" onClick={() => setMenuOpen((m) => !m)}>
+            {menuOpen ? "Close ✕" : "Menu ☰"}
+          </button>
+          <button className="ghost" onClick={() => { setOpen(true); setStep("cart"); setMenuOpen(false); }}>Cart [{count}]</button>
+        </div>
+        <nav className={menuOpen ? "open" : ""} onClick={() => setMenuOpen(false)}>
           <a href="#why">Why AnyMount</a>
           <a href="#products">Products</a>
           <a href="#details">Features &amp; Specs</a>
@@ -96,7 +103,6 @@ export default function Home() {
           <a href="#contact">Contact</a>
           <a href={PARENT_URL} target="_blank" rel="noopener noreferrer">SECURE Tool Co. &#8599;</a>
         </nav>
-        <button className="ghost" onClick={() => { setOpen(true); setStep("cart"); }}>Cart [{count}]</button>
       </div>
 
       <section id="hero">
