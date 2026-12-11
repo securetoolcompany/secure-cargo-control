@@ -1,13 +1,13 @@
 "use client";
 import { useState } from "react";
-import { PRODUCTS, money, IMG_TUBE_TOP_2, IMG_STAKE_POCKET_2 } from "@/lib/products";
+import { PRODUCTS, money } from "@/lib/products";
 import { GALLERY } from "@/lib/gallery";
 
 type Cart = Record<string, number>;
 
 const PROBLEMS = [
-  { text: "D-rings in the wrong place for this load?", img: IMG_TUBE_TOP_2, alt: "AnyMount tube top winch clamped on a trailer rail" },
-  { text: "More than one trailer that needs anchor points?", img: IMG_STAKE_POCKET_2, alt: "AnyMount stake pocket winch on a trailer" },
+  { text: "D-rings in the wrong place for this load?", img: "/anymount-vs-weld-on.jpg", alt: "AnyMount winch next to a welded-on D-ring" },
+  { text: "More than one trailer that needs anchor points?", img: "/winch-on-car-hauler-use.jpg", alt: "AnyMount winch on a car hauler trailer" },
 ];
 
 const USE_CASES = ["Utility trailers", "Gooseneck trailers", "Work truck flatbeds", "Pickup truck racks", "Scaffolding", "And more"];
@@ -90,7 +90,7 @@ export default function Home() {
           {PROBLEMS.map((p) => (
             <div className="card" key={p.text}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="photo" src={p.img} alt={p.alt} referrerPolicy="no-referrer" style={{ background: "#fff", objectFit: "contain" }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+              <img className="photo" src={p.img} alt={p.alt} onError={(e) => { e.currentTarget.style.display = "none"; }} />
               <p style={{ color: "var(--text)", marginBottom: 0 }}>{p.text}</p>
             </div>
           ))}
@@ -133,12 +133,8 @@ export default function Home() {
         <div className="grid">
           {GALLERY.map((g, i) => (
             <figure key={i} style={{ margin: 0 }}>
-              {g.src ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img className="photo" src={g.src} alt={g.alt} referrerPolicy="no-referrer" loading="lazy" />
-              ) : (
-                <div className="photo">PHOTO_{String(i + 1).padStart(2, "0")} // PENDING</div>
-              )}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="photo" src={g.src} alt={g.alt} loading="lazy" />
               <figcaption className="tag" style={{ marginTop: 8 }}>{g.caption}</figcaption>
             </figure>
           ))}
